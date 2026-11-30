@@ -95,7 +95,8 @@ What CKAN doesn't install or set:
 
 ## Building
 
-- `dotnet build LocalFixes.sln -c Release` builds `GameData/zz_LocalFixes/Plugins/LocalFixes.dll`.
+- `dotnet build LocalFixes.sln -c Release` builds `GameData/zz_LocalFixes/Plugins/LocalFixes.dll`
+  and `GameData/zz_LocalFixes/LocalFixes.version` (KSP-AVC).
   Nothing is copied into KSP: the install gets LocalFixes through CKAN.
 - `KSPBT_GameRoot` and `KSPBT_ManagedPath` go in the gitignored `Directory.Build.props.user`. The
   game root needs ToolbarControl (`GameData/001_ToolbarControl`, CKAN `ToolbarController`).

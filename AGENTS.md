@@ -33,7 +33,7 @@ Read `README.md` first: every patch, the plugin, the modpack and the manual step
 ## Repo layout
 
 ```
-GameData/zz_LocalFixes/       packaging root (Plugins/ is a build output, gitignored)
+GameData/zz_LocalFixes/       packaging root (Plugins/ and LocalFixes.version are build outputs, gitignored)
   *.cfg                       Module Manager patches, one per mod or fix
 src/LocalFixes/               LocalFixes.dll
   RestoreMasterVolume.cs      main menu: re-applies the master volume EVE's audio reset loses
@@ -45,6 +45,6 @@ ckan/metadata.json            CKAN metadata template for the shared release work
 
 ## Build
 
-- **Build:** `dotnet build LocalFixes.sln -c Release`. It fills `GameData/zz_LocalFixes/Plugins/` only; nothing is copied into KSP.
+- **Build:** `dotnet build LocalFixes.sln -c Release`. It fills `GameData/zz_LocalFixes/Plugins/` and `LocalFixes.version` only; nothing is copied into KSP.
 - **Machine paths:** `KSPBT_GameRoot` and `KSPBT_ManagedPath` go in the gitignored `Directory.Build.props.user`. The game root needs ToolbarControl (CKAN `ToolbarController`).
 - **CI:** `.github/workflows/release.yml` installs ToolbarController through CKAN, builds the solution and hands `GameData/` to `MinmusMachineWorks/KSP-Mods-CKAN`'s `release-mod.yml`. A `v*.*.*` tag publishes a release. MinVer derives the version from the tag. CI uses .NET 8, so the solution stays a classic `.sln`.

@@ -28,4 +28,18 @@
     </ModReference>
   </ItemGroup>
 
+  <!-- .version file generated on build, for KSP-AVC; the shared release workflow stamps it and
+       attaches it to the release. VERSION is filled by KSPBuildTools from $(FileVersion) after MinVer
+       has run, so it's not set here. The destination is gitignored. -->
+  <ItemGroup>
+    <KSPVersionFile Include=".">
+      <Destination>$(KSPBT_ModRoot)LocalFixes.version</Destination>
+      <URL>https://github.com/MinmusMachineWorks/LocalFixes/releases/latest/download/LocalFixes.version</URL>
+      <Download>https://github.com/MinmusMachineWorks/LocalFixes/releases/latest</Download>
+      <KSP_Version>1.12</KSP_Version>
+      <KSP_Version_Min>1.12</KSP_Version_Min>
+      <KSP_Version_Max>1.12</KSP_Version_Max>
+    </KSPVersionFile>
+  </ItemGroup>
+
 </Project>
