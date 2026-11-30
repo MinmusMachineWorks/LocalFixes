@@ -13,10 +13,14 @@ not the main CKAN index. What CKAN can't do is under [Manual steps](#manual-step
 ## Rebuilding the install
 
 1. Install KSP 1.12.5 with both DLCs, and add it to CKAN as an instance.
-2. In CKAN, add the KSP-Mods-CKAN repository (Settings > Metadata repositories), with priority over the main one.
-3. Install `LocalFixes-Modpack`. With the CLI:
+2. In CKAN, add the KSP-Mods-CKAN repository:
+   `ckan repo add MinmusMachineWorks https://github.com/MinmusMachineWorks/KSP-Mods-CKAN/archive/main.tar.gz`
+3. Let CKAN install DishNet's and LightLag's testing releases (they're `testing` until 1.0, and CKAN
+   only offers `stable` ones by default), or the modpack won't resolve:
+   `ckan stability set --instance <name> --mod DishNet testing`, and the same for `LightLag`.
+4. Install `LocalFixes-Modpack`. With the CLI:
    `ckan install --instance <name> --headless --no-recommends LocalFixes-Modpack`
-4. Do the [manual steps](#manual-steps).
+5. Do the [manual steps](#manual-steps).
 
 ## Patches (`GameData/zz_LocalFixes/`)
 
@@ -81,8 +85,6 @@ What CKAN doesn't install or set:
   - `zFinal_FilterExtensions/zzz_RemoteTechAddMissingModuleSPUPassive.cfg`: Filter Extensions
     Default Config's RemoteTech patch. It applies under DishNet and adds omnis and remote control to
     hundreds of parts (DishNet's DESIGN §13).
-- **DishNet and LightLag**, until they have releases in KSP-Mods-CKAN: build them and copy
-  `GameData/DishNet` and `GameData/LightLag` in.
 - **Editor Extensions Redux:** angle snaps 0, 1 and 15 in `EditorExtensionsRedux/Plugins/config.xml`
   (`<AngleSnapValues>`), or in its settings window.
 - **Per save** (each new career):
