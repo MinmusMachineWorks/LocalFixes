@@ -1,0 +1,50 @@
+# AGENTS.md
+
+Instructions for AI coding agents (and humans) working in this repo.
+
+## What this project is
+
+**LocalFixes** is the owner's personal fixes and settings for their KSP 1.12 mod set, packaged so the install can be rebuilt from CKAN:
+- `GameData/zz_LocalFixes/`: Module Manager patches (one file per mod or fix, `:LAST[zz_LocalFixes]` or `:FINAL`, `NEEDS[...]` on the mod they patch) and `LocalFixes.dll`;
+- `modpack/`: the `LocalFixes-Modpack` metapackage, generated from the play install's CKAN registry.
+
+Read `README.md` first: every patch, the plugin, the modpack and the manual steps.
+
+## Rule #1: keep the docs in sync with the code
+
+**Every change that alters behavior, scope, build, or the mod set must update the docs in the same change.**
+
+| If you… | Update… |
+|---|---|
+| Add, change or remove a patch | Its header comment (what and why), and the README patches table |
+| Change the plugin | The class comment, and the README plugin section |
+| Change the mod set in the play install | Regenerate `modpack/` with `tools/modpack.py`, and publish it to KSP-Mods-CKAN (README, "The modpack") |
+| Find a step CKAN can't do (a hand-installed mod, an install filter, a per-save setting) | README "Manual steps" |
+| Change the build, dependencies, CI, or install layout | README "Building", `ckan/metadata.json`, and "Build" below |
+
+**Also:**
+- Comments describe the code as it is, not its history ("was", "used to", "now").
+- If you find docs that are already wrong, fix them or flag them.
+- **Licensing isn't a constraint.** These are for the owner's own use.
+- Patches are edited here and reach the install through a release and CKAN, not by copying into the install.
+- Stock's decompiled `Assembly-CSharp` stays local and is never committed.
+- The repo is public: no personal names, hosts or paths in committed files (the ssh host is a `tools/modpack.py` argument).
+
+## Repo layout
+
+```
+GameData/zz_LocalFixes/       packaging root (Plugins/ is a build output, gitignored)
+  *.cfg                       Module Manager patches, one per mod or fix
+src/LocalFixes/               LocalFixes.dll
+  RestoreMasterVolume.cs      main menu: re-applies the master volume EVE's audio reset loses
+  ToolbarWrap.cs              stock-launcher buttons of the mods in LOCALFIXES_TOOLBAR_WRAP, moved under ToolbarController
+modpack/                      generated metapackages for KSP-Mods-CKAN (LocalFixes-Modpack, local placeholders)
+tools/modpack.py              writes modpack/ from an install's CKAN/registry.json
+ckan/metadata.json            CKAN metadata template for the shared release workflow
+```
+
+## Build
+
+- **Build:** `dotnet build LocalFixes.sln -c Release`. It fills `GameData/zz_LocalFixes/Plugins/` only; nothing is copied into KSP.
+- **Machine paths:** `KSPBT_GameRoot` and `KSPBT_ManagedPath` go in the gitignored `Directory.Build.props.user`. The game root needs ToolbarControl (CKAN `ToolbarController`).
+- **CI:** `.github/workflows/release.yml` installs ToolbarController through CKAN, builds the solution and hands `GameData/` to `MinmusMachineWorks/KSP-Mods-CKAN`'s `release-mod.yml`. A `v*.*.*` tag publishes a release. MinVer derives the version from the tag. CI uses .NET 8, so the solution stays a classic `.sln`.

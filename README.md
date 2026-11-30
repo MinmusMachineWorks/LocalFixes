@@ -1,0 +1,104 @@
+# LocalFixes
+
+My personal fixes and settings for my KSP 1.12 mod set, so the install can be rebuilt from CKAN:
+
+- **LocalFixes** (CKAN `LocalFixes`): Module Manager patches and a small plugin, installed to
+  `GameData/zz_LocalFixes`.
+- **The modpack** (CKAN `LocalFixes-Modpack`): a metapackage that depends on every mod in the set,
+  and on LocalFixes.
+
+Both come from [MinmusMachineWorks/KSP-Mods-CKAN](https://github.com/MinmusMachineWorks/KSP-Mods-CKAN),
+not the main CKAN index. What CKAN can't do is under [Manual steps](#manual-steps).
+
+## Rebuilding the install
+
+1. Install KSP 1.12.5 with both DLCs, and add it to CKAN as an instance.
+2. In CKAN, add the KSP-Mods-CKAN repository (Settings > Metadata repositories), with priority over the main one.
+3. Install `LocalFixes-Modpack`. With the CLI:
+   `ckan install --instance <name> --headless --no-recommends LocalFixes-Modpack`
+4. Do the [manual steps](#manual-steps).
+
+## Patches (`GameData/zz_LocalFixes/`)
+
+Each file's header comment says what it changes and why.
+
+| File | What it does |
+|---|---|
+| `CTT_PartPlacements.cfg` | Community Tech Tree nodes for parts their mods' CTT patches miss: WOLF on advLogistics, the MKS Tundra processors and KonFabricator, PAL parts on offworldManufacturing, and the USI, MOARStationScience and SSPX experiments on the empty science nodes. |
+| `EVE_CloudQuality.cfg` | Volumetric clouds quality: x9 temporal upscaling, no clouds in reflection probes, no map-view fade. |
+| `MPE_BoulderTextures.cfg` | Adds the missing " [Diffuse]" to MPE's Minmus-style boulder textures. |
+| `PBC_ContractPack_Off.cfg` | Turns off Probes Before Crew's contract pack, which pays twice for the same firsts as Career Evolution. PBC's lower milestone rewards stay. |
+| `Parallax_Performance.cfg` | Parallax performance settings chosen in game. |
+| `ReStrategia_StrategiaPass.cfg` | Registers the `Strategia` Module Manager pass ReStrategia 2.0.0 lacks, so `:NEEDS[Strategia]` patches (Tourism Overhaul's) apply. Delete it once a ReStrategia release adds it. |
+| `Scatterer_Performance.cfg` | Scatterer trims for fps: godray steps, shadow resolution and distance, ocean extras. |
+| `SoundingRockets_Science.cfg` | Sounding Rockets' experiments at 12 science (like PBC's goo), per biome only when landed, splashed or flying low. |
+| `TUFX_BlackrackDefaults.cfg` | The Blackrack_TUFX profile in every scene. |
+| `TextureReplacer_ClassSuits.cfg` | The ClassSuits block USI Kolonization Class Suits Redux lacks, so TextureReplacer gives suits out by class. |
+| `ToolbarWrap.cfg` | The mods ToolbarWrap (below) puts under ToolbarController. |
+
+## Plugin (`src/LocalFixes/`, `LocalFixes.dll`)
+
+- **RestoreMasterVolume:** Blackrack's EVE calls `AudioSettings.Reset` while the game loads (to raise
+  the real-voice count), which loses the master volume, so the menu music ignores a master volume
+  of 0. This re-applies `MASTER_VOLUME` at the main menu, unconditionally: `AudioListener.volume`
+  still reads back the old value after the reset, so it can't tell whether the fix is needed.
+- **ToolbarWrap:** some mods (Parallax, Firefly, EVE, Distant Object) put their buttons straight
+  on the stock app launcher, so ToolbarController can't manage them. For each mod listed in
+  `LOCALFIXES_TOOLBAR_WRAP` (`ToolbarWrap.cfg`: assembly, display name, icon path), it registers
+  the mod with ToolbarController, hides the mod's own button (`VisibleInScenes = NEVER`; nothing is
+  destroyed) and adds a ToolbarControl stand-in that calls the mod's callbacks and follows the
+  hidden button's state. Needs ToolbarController.
+
+## The modpack (`modpack/`)
+
+`tools/modpack.py` writes it from an install's CKAN registry:
+
+- `modpack/LocalFixes-Modpack.ckan` depends on every mod installed by hand (not auto-installed as a
+  dependency), at least at its installed version, and on LocalFixes. Its version is the time it was
+  generated.
+- `modpack/BlackrackVolumetrics-Manual.ckan` (and any other local metapackage in the install) is
+  copied as it is, so the modpack's dependency on it resolves.
+
+To update it after changing the mod set:
+
+1. `python3 tools/modpack.py --host <ssh host>` (or `--registry <copy of CKAN/registry.json>`).
+   `--install` is the KSP folder on the host; the default is my Playthrough install.
+2. Commit the result here.
+3. Copy `modpack/*.ckan` into KSP-Mods-CKAN as `<identifier>/<identifier>-<version>.ckan`, and
+   commit and push there.
+
+## Manual steps
+
+What CKAN doesn't install or set:
+
+- **Volumetric clouds:** blackrack's Patreon build of EVE and Scatterer, and its configs,
+  copied into GameData by hand: `EnvironmentalVisualEnhancements`, `Scatterer`,
+  `StockScattererConfigs`, `StockVolumetricClouds`, `OPM_MPE_Volumetrics_V5` and
+  `Blackrack_TUFX.cfg`. The `BlackrackVolumetrics-Manual` placeholder (a dependency of the modpack)
+  provides Scatterer and EVE and installs no files, so CKAN doesn't install its own versions over them.
+- **CKAN install filters** (instance settings), for files CKAN would otherwise reinstall on every update:
+  - `MPE/Patches/Parallax/`: MPE's own Parallax patches, which OuterParallax-MPE replaces.
+  - `zFinal_FilterExtensions/zzz_RemoteTechAddMissingModuleSPUPassive.cfg`: Filter Extensions
+    Default Config's RemoteTech patch. It applies under DishNet and adds omnis and remote control to
+    hundreds of parts (DishNet's DESIGN §13).
+- **DishNet and LightLag**, until they have releases in KSP-Mods-CKAN: build them and copy
+  `GameData/DishNet` and `GameData/LightLag` in.
+- **Editor Extensions Redux:** angle snaps 0, 1 and 15 in `EditorExtensionsRedux/Plugins/config.xml`
+  (`<AngleSnapValues>`), or in its settings window.
+- **Per save** (each new career):
+  - Difficulty: science 80%, funds 100%, reputation 100%, bypass entry purchase off, CommNet and
+    Require Signal for Control on, Allow other launch sites on, extra ground stations off.
+    DishNet's tab at its defaults; LightLag's signal estimates on.
+  - TextureReplacer: "Personalise suits" on in its window (off in a new save).
+  - Better Time Warp: "hide dropdown button in flight" on its difficulty tab (the dropdown sits
+    over the stock telemetry icons).
+
+## Building
+
+- `dotnet build LocalFixes.sln -c Release` builds `GameData/zz_LocalFixes/Plugins/LocalFixes.dll`.
+  Nothing is copied into KSP: the install gets LocalFixes through CKAN.
+- `KSPBT_GameRoot` and `KSPBT_ManagedPath` go in the gitignored `Directory.Build.props.user`. The
+  game root needs ToolbarControl (`GameData/001_ToolbarControl`, CKAN `ToolbarController`).
+- CI (`.github/workflows/release.yml`) builds on every push. A `v*.*.*` tag publishes a GitHub
+  release and the `.ckan` to KSP-Mods-CKAN, through its shared `release-mod.yml`. MinVer derives
+  the version from the tag.

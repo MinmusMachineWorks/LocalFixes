@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <RootNamespace>LocalFixes</RootNamespace>
+    <AssemblyName>LocalFixes</AssemblyName>
+    <LangVersion>8</LangVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- Release tags are v-prefixed (v1.0.0); MinVer ignores them without this. -->
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- MinVer sets $(Version) / $(FileVersion) from git tags (v1.0.0 → 1.0.0) -->
+    <PackageReference Include="MinVer" Version="4.*" PrivateAssets="All" />
+    <PackageReference Include="KSPBuildTools" Version="1.1.1" />
+  </ItemGroup>
+
+  <!-- ToolbarWrap's stand-in buttons. CI installs it through CKAN. -->
+  <ItemGroup>
+    <!-- The name is the one in ToolbarControl.dll's own KSPAssembly attribute, which KSPBuildTools puts in
+         LocalFixes' KSPAssemblyDependency; KSP skips LocalFixes.dll if no loaded assembly has that name. -->
+    <ModReference Include="ToolbarController">
+      <DLLPath>GameData/001_ToolbarControl/Plugins/ToolbarControl.dll</DLLPath>
+      <CKANIdentifier>ToolbarController</CKANIdentifier>
+      <KSPAssemblyVersion>1.0</KSPAssemblyVersion>
+    </ModReference>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,18 @@
+{
+    "spec_version": "v1.6",
+    "identifier": "BlackrackVolumetrics-Manual",
+    "name": "Blackrack Volumetric Clouds R5 (manually installed)",
+    "abstract": "Placeholder for the hand-installed Patreon build of EVE Volumetrics + Scatterer. Satisfies dependencies and blocks CKAN from installing its own Scatterer/EVE/config packs.",
+    "author": "blackrack",
+    "version": "5.20260823.1",
+    "ksp_version": "1.12",
+    "license": "restricted",
+    "provides": [
+        "Scatterer",
+        "Scatterer-config",
+        "Scatterer-sunflare",
+        "EnvironmentalVisualEnhancements",
+        "EnvironmentalVisualEnhancements-Config"
+    ],
+    "kind": "metapackage"
+}
