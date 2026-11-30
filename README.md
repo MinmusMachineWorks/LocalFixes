@@ -35,7 +35,6 @@ Each file's header comment says what it changes and why.
 | `Parallax_Performance.cfg` | Parallax performance settings chosen in game. |
 | `ReStrategia_StrategiaPass.cfg` | Registers the `Strategia` Module Manager pass ReStrategia 2.0.0 lacks, so `:NEEDS[Strategia]` patches (Tourism Overhaul's) apply. Delete it once a ReStrategia release adds it. |
 | `Scatterer_Performance.cfg` | Scatterer trims for fps: godray steps, shadow resolution and distance, ocean extras. |
-| `SoundingRockets_Science.cfg` | Sounding Rockets' experiments at 12 science (like PBC's goo), per biome only when landed, splashed or flying low. |
 | `TUFX_BlackrackDefaults.cfg` | The Blackrack_TUFX profile in every scene. |
 | `TextureReplacer_ClassSuits.cfg` | The ClassSuits block USI Kolonization Class Suits Redux lacks, so TextureReplacer gives suits out by class. |
 | `ToolbarWrap.cfg` | The mods ToolbarWrap (below) puts under ToolbarController. |
@@ -85,8 +84,6 @@ What CKAN doesn't install or set:
   - `zFinal_FilterExtensions/zzz_RemoteTechAddMissingModuleSPUPassive.cfg`: Filter Extensions
     Default Config's RemoteTech patch. It applies under DishNet and adds omnis and remote control to
     hundreds of parts (DishNet's DESIGN §13).
-- **Editor Extensions Redux:** angle snaps 0, 1 and 15 in `EditorExtensionsRedux/Plugins/config.xml`
-  (`<AngleSnapValues>`), or in its settings window.
 - **Per save** (each new career):
   - Difficulty: science 80%, funds 100%, reputation 100%, bypass entry purchase off, CommNet and
     Require Signal for Control on, Allow other launch sites on, extra ground stations off.
