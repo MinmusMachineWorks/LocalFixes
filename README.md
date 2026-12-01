@@ -30,6 +30,7 @@ Each file's header comment says what it changes and why.
 |---|---|
 | `CTT_PartPlacements.cfg` | Community Tech Tree nodes for parts their mods' CTT patches miss: WOLF on advLogistics, the MKS Tundra processors and KonFabricator, PAL parts on offworldManufacturing, and the USI, MOARStationScience and SSPX experiments on the empty science nodes. |
 | `EVE_CloudQuality.cfg` | Volumetric clouds quality: x9 temporal upscaling, no clouds in reflection probes, no map-view fade. |
+| `MechJeb.cfg` | Settings for the plugin's MechJebPolicy (below): MechJeb off on crewed vessels, and the MechJeb windows to hide. |
 | `MPE_BoulderTextures.cfg` | Adds the missing " [Diffuse]" to MPE's Minmus-style boulder textures. |
 | `PBC_ContractPack_Off.cfg` | Turns off Probes Before Crew's contract pack, which pays twice for the same firsts as Career Evolution. PBC's lower milestone rewards stay. |
 | `Parallax_Performance.cfg` | Parallax performance settings chosen in game. |
@@ -52,6 +53,19 @@ Each file's header comment says what it changes and why.
   the mod with ToolbarController, hides the mod's own button (`VisibleInScenes = NEVER`; nothing is
   destroyed) and adds a ToolbarControl stand-in that calls the mod's callbacks and follows the
   hidden button's state. Needs ToolbarController.
+
+- **MechJebPolicy** (settings in `MechJeb.cfg`, does nothing without MechJeb):
+  - **Crew lockout:** MechJeb is off on any vessel that a non-tourist kerbal in a command part
+    (crewed pod or cockpit) can fly, so it's a probe's computer only; adding a probe core to a
+    crewed ship doesn't get around it. Tourists, and crew in cabins or labs, don't count. A Harmony
+    prefix makes MechJeb's `GetMasterMechJeb` return null for that vessel, which is how MechJeb
+    behaves when its parts are switched off from the part menu: no windows or menu, and an engaged
+    autopilot stops steering until the crew leaves.
+  - **Hidden windows:** each `hideWindow` MechJeb window is closed and left out of MechJeb's menu
+    (`DisplayModule.Hidden`, as MechJeb's career unlocks do), in flight and in the editor. The
+    modules still load, so the autopilots that use them keep working. Kept: SmartASS, Maneuver
+    Planner, Rendezvous and Docking autopilots, Landing, Ascent, Rover and waypoints, Settings.
+  - Needs Harmony; MechJeb is reached by reflection, so LocalFixes loads without it.
 
 ## The modpack (`modpack/`)
 
@@ -99,7 +113,8 @@ What CKAN doesn't install or set:
   and `GameData/zz_LocalFixes/LocalFixes.version` (KSP-AVC).
   Nothing is copied into KSP: the install gets LocalFixes through CKAN.
 - `KSPBT_GameRoot` and `KSPBT_ManagedPath` go in the gitignored `Directory.Build.props.user`. The
-  game root needs ToolbarControl (`GameData/001_ToolbarControl`, CKAN `ToolbarController`).
+  game root needs ToolbarControl (`GameData/001_ToolbarControl`, CKAN `ToolbarController`) and
+  Harmony (`GameData/000_Harmony`, CKAN `Harmony2`).
 - CI (`.github/workflows/release.yml`) builds on every push. A `v*.*.*` tag publishes a GitHub
   release and the `.ckan` to KSP-Mods-CKAN, through its shared `release-mod.yml`. MinVer derives
   the version from the tag.

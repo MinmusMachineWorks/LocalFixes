@@ -37,6 +37,7 @@ GameData/zz_LocalFixes/       packaging root (Plugins/ and LocalFixes.version ar
   *.cfg                       Module Manager patches, one per mod or fix
 src/LocalFixes/               LocalFixes.dll
   RestoreMasterVolume.cs      main menu: re-applies the master volume EVE's audio reset loses
+  MechJebPolicy.cs            MechJeb off on crewed vessels, and hides the MechJeb windows in LOCALFIXES_MECHJEB
   ToolbarWrap.cs              stock-launcher buttons of the mods in LOCALFIXES_TOOLBAR_WRAP, moved under ToolbarController
 modpack/                      generated metapackages for KSP-Mods-CKAN (LocalFixes-Modpack, local placeholders)
 tools/modpack.py              writes modpack/ from an install's CKAN/registry.json
@@ -46,5 +47,5 @@ ckan/metadata.json            CKAN metadata template for the shared release work
 ## Build
 
 - **Build:** `dotnet build LocalFixes.sln -c Release`. It fills `GameData/zz_LocalFixes/Plugins/` and `LocalFixes.version` only; nothing is copied into KSP.
-- **Machine paths:** `KSPBT_GameRoot` and `KSPBT_ManagedPath` go in the gitignored `Directory.Build.props.user`. The game root needs ToolbarControl (CKAN `ToolbarController`).
-- **CI:** `.github/workflows/release.yml` installs ToolbarController through CKAN, builds the solution and hands `GameData/` to `MinmusMachineWorks/KSP-Mods-CKAN`'s `release-mod.yml`. A `v*.*.*` tag publishes a release. MinVer derives the version from the tag. CI uses .NET 8, so the solution stays a classic `.sln`.
+- **Machine paths:** `KSPBT_GameRoot` and `KSPBT_ManagedPath` go in the gitignored `Directory.Build.props.user`. The game root needs ToolbarControl (CKAN `ToolbarController`) and Harmony (`GameData/000_Harmony`, CKAN `Harmony2`).
+- **CI:** `.github/workflows/release.yml` installs ToolbarController and Harmony2 through CKAN, builds the solution and hands `GameData/` to `MinmusMachineWorks/KSP-Mods-CKAN`'s `release-mod.yml`. A `v*.*.*` tag publishes a release. MinVer derives the version from the tag. CI uses .NET 8, so the solution stays a classic `.sln`.

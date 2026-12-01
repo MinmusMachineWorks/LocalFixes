@@ -28,12 +28,12 @@ jobs:
         with:
           dotnet-version: '8.x'
 
-      # ToolbarWrap references ToolbarControl; the compile action downloads KSP's own libraries itself.
+      # ToolbarWrap references ToolbarControl, MechJebPolicy Harmony; the compile action downloads KSP's own libraries itself.
       - uses: KSPModdingLibs/KSPBuildTools/.github/actions/setup-ckan@1.1.1
 
       - uses: KSPModdingLibs/KSPBuildTools/.github/actions/install-dependencies@1.1.1
         with:
-          dependency-identifiers: 'ToolbarController'
+          dependency-identifiers: 'ToolbarController Harmony2'
 
       # Builds GameData/zz_LocalFixes/Plugins/LocalFixes.dll.
       - uses: KSPModdingLibs/KSPBuildTools/.github/actions/compile@1.1.1
