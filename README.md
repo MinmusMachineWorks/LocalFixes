@@ -38,6 +38,7 @@ Each file's header comment says what it changes and why.
 | `TUFX_BlackrackDefaults.cfg` | The Blackrack_TUFX profile in every scene. |
 | `TextureReplacer_ClassSuits.cfg` | The ClassSuits block USI Kolonization Class Suits Redux lacks, so TextureReplacer gives suits out by class. |
 | `ToolbarWrap.cfg` | The mods ToolbarWrap (below) puts under ToolbarController. |
+| `USI_Exploration_PBCScience.cfg` | USI Exploration Pack experiments on the Probes Before Crew scale: 1/3 of USI's science values, and one result per body (not per biome) in high orbit. |
 
 ## Plugin (`src/LocalFixes/`, `LocalFixes.dll`)
 
