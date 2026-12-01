@@ -62,9 +62,11 @@ Each file's header comment says what it changes and why.
     behaves when its parts are switched off from the part menu: no windows or menu, and an engaged
     autopilot stops steering until the crew leaves.
   - **Hidden windows:** each `hideWindow` MechJeb window is closed and left out of MechJeb's menu
-    (`DisplayModule.Hidden`, as MechJeb's career unlocks do), in flight and in the editor. The
+    (`DisplayModule.Hidden` on MechJeb 2.15, as its career unlocks do; on 2.16's new UI, a postfix on
+    `DisplayModule.ShowInMenu`), in flight and in the editor. The
     modules still load, so the autopilots that use them keep working. Kept: SmartASS, Maneuver
-    Planner, Rendezvous and Docking autopilots, Landing, Ascent, Rover and waypoints, Settings.
+    Planner, Rendezvous and Docking autopilots, Landing, Ascent, Rover and waypoints, Settings, and on
+    2.16 the window shortcuts. 2.16's Hoverslam window is hidden: LightLagMechJeb doesn't delay it yet.
   - Needs Harmony; MechJeb is reached by reflection, so LocalFixes loads without it.
 
 ## The modpack (`modpack/`)

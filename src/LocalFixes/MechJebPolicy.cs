@@ -21,8 +21,10 @@ namespace LocalFixes
     /// button's click is guarded, since MechJeb doesn't check for a missing master there.
     ///
     /// <b>Hidden windows</b> (<c>hideWindow = TypeName</c>, one per line): those MechJeb windows
-    /// are closed and left out of MechJeb's menu (<c>DisplayModule.Hidden</c>, the flag MechJeb's
-    /// career unlocks use), in flight and in the editor. The modules themselves still load, so
+    /// are closed and left out of MechJeb's menu, in flight and in the editor: on MechJeb 2.15 with
+    /// <c>DisplayModule.Hidden</c>, the flag its career unlocks use; on 2.16 (the new UI), which
+    /// has no such flag, with a postfix on <c>DisplayModule.ShowInMenu</c>, which its menu and
+    /// window shortcuts check. The modules themselves still load, so
     /// other modules that use them keep working. Applied after MechJeb loads a vessel's settings
     /// and after its career unlock check, which can unhide a window. Custom info windows are all
     /// <c>MechJebModuleCustomInfoWindow</c>, so one line hides them all.
@@ -72,6 +74,8 @@ namespace LocalFixes
             {
                 patched += Patch(harmony, AccessTools.Method(core, "OnLoad", new[] { typeof(ConfigNode) }), postfix: nameof(CoreLoadedPostfix));
                 patched += Patch(harmony, AccessTools.Method(_displayModule, "UnlockCheck"), postfix: nameof(UnlockCheckPostfix));
+                if (_hiddenField == null)
+                    patched += Patch(harmony, AccessTools.PropertyGetter(_displayModule, "ShowInMenu"), postfix: nameof(ShowInMenuPostfix));
             }
             Debug.Log($"[LocalFixes] MechJeb: crew lockout {(_crewLockout ? "on" : "off")}, {Hidden.Count} windows hidden, {patched} patches");
         }
@@ -83,10 +87,22 @@ namespace LocalFixes
                 Debug.LogWarning($"[LocalFixes] MechJeb: patch target for {prefix ?? postfix} not found; skipped");
                 return 0;
             }
-            harmony.Patch(target,
-                prefix: prefix == null ? null : new HarmonyMethod(typeof(MechJebPolicy), prefix),
-                postfix: postfix == null ? null : new HarmonyMethod(typeof(MechJebPolicy), postfix));
-            return 1;
+            // Harmony patches only the declaring type's method: UnlockCheck, say, is DisplayModule's
+            // own on MechJeb 2.15 and only ComputerModule's on 2.16 (Hide filters by type either way).
+            if (target.DeclaringType != target.ReflectedType)
+                target = AccessTools.DeclaredMethod(target.DeclaringType, target.Name, Array.ConvertAll(target.GetParameters(), p => p.ParameterType));
+            try
+            {
+                harmony.Patch(target,
+                    prefix: prefix == null ? null : new HarmonyMethod(typeof(MechJebPolicy), prefix),
+                    postfix: postfix == null ? null : new HarmonyMethod(typeof(MechJebPolicy), postfix));
+                return 1;
+            }
+            catch (Exception e)
+            {
+                Debug.LogError($"[LocalFixes] MechJeb: patching {target.DeclaringType?.Name}.{target.Name} failed: {e}");
+                return 0;
+            }
         }
 
         // ---- crew lockout --------------------------------------------------------------------
@@ -135,6 +151,11 @@ namespace LocalFixes
         }
 
         private static void UnlockCheckPostfix(object __instance) => Hide(__instance);
+
+        private static void ShowInMenuPostfix(object __instance, ref bool __result)
+        {
+            if (__result && Hidden.Contains(__instance.GetType().Name)) __result = false;
+        }
 
         private static void Hide(object module)
         {
