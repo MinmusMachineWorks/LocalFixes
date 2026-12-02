@@ -41,7 +41,7 @@ Each file's header comment says what it changes and why.
 | `Scatterer_Performance.cfg` | Scatterer trims for fps: godray steps, shadow resolution and distance, ocean extras. |
 | `TUFX_BlackrackDefaults.cfg` | The Blackrack_TUFX profile in every scene. |
 | `TextureReplacer_ClassSuits.cfg` | The ClassSuits block USI Kolonization Class Suits Redux lacks, so TextureReplacer gives suits out by class. |
-| `ToolbarWrap.cfg` | The mods ToolbarWrap (below) puts under ToolbarController. |
+| `ToolbarWrap.cfg` | The stock-launcher buttons ToolbarWrap (below) puts under ToolbarController, and the ones it leaves alone and why. |
 | `USI_Exploration_PBCScience.cfg` | USI Exploration Pack experiments on the Probes Before Crew scale: 1/3 of USI's science values, and one result per body (not per biome) in high orbit. |
 
 ## Plugin (`src/LocalFixes/`, `LocalFixes.dll`)
@@ -50,12 +50,17 @@ Each file's header comment says what it changes and why.
   the real-voice count), which loses the master volume, so the menu music ignores a master volume
   of 0. This re-applies `MASTER_VOLUME` at the main menu, unconditionally: `AudioListener.volume`
   still reads back the old value after the reset, so it can't tell whether the fix is needed.
-- **ToolbarWrap:** some mods (Parallax, Firefly, EVE, Distant Object) put their buttons straight
-  on the stock app launcher, so ToolbarController can't manage them. For each mod listed in
-  `LOCALFIXES_TOOLBAR_WRAP` (`ToolbarWrap.cfg`: assembly, display name, icon path), it registers
-  the mod with ToolbarController, hides the mod's own button (`VisibleInScenes = NEVER`; nothing is
-  destroyed) and adds a ToolbarControl stand-in that calls the mod's callbacks and follows the
-  hidden button's state. Needs ToolbarController.
+- **ToolbarWrap:** many mods (the visuals mods, USI, FAR, Ship Manifest, DBS and others; the list
+  is `ToolbarWrap.cfg`) put their buttons straight on the stock app launcher, so ToolbarController
+  can't manage them. Each button listed in `LOCALFIXES_TOOLBAR_WRAP` (assembly, display name, icon
+  path; for a mod with several buttons, the `type` that adds it or its on-click `callback`) is
+  registered with ToolbarController. Then the mod's own button is hidden (`VisibleInScenes = NEVER`;
+  nothing is destroyed) and a ToolbarControl stand-in calls the mod's click, hover and right-click
+  callbacks and follows the hidden button's state. A Harmony postfix on `AddModApplication` catches
+  buttons whenever they're added, including ones a mod re-adds on a vessel switch. Not wrapped:
+  buttons whose menus are placed at the button (Kerbal Engineer, SCANsat's flight hover menu), and
+  the few listed at the top of `ToolbarWrap.cfg`. A button that swaps its icon shows the config's
+  one instead. Needs ToolbarController and Harmony.
 
 - **MechJebPolicy** (settings in `MechJeb.cfg`, does nothing without MechJeb):
   - **Crew lockout:** MechJeb is off on any vessel that a non-tourist kerbal in a command part

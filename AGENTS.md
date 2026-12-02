@@ -38,7 +38,7 @@ GameData/zz_LocalFixes/       packaging root (Plugins/ and LocalFixes.version ar
 src/LocalFixes/               LocalFixes.dll
   RestoreMasterVolume.cs      main menu: re-applies the master volume EVE's audio reset loses
   MechJebPolicy.cs            MechJeb off on crewed vessels, and hides the MechJeb windows in LOCALFIXES_MECHJEB
-  ToolbarWrap.cs              stock-launcher buttons of the mods in LOCALFIXES_TOOLBAR_WRAP, moved under ToolbarController
+  ToolbarWrap.cs              Harmony: stock-launcher buttons listed in LOCALFIXES_TOOLBAR_WRAP, moved under ToolbarController
   ScansatDegreeSign.cs        Harmony: puts back the degree signs SCANsat 21.1 compiled as U+FFFD
   DistantObjectNamesUnderWindows.cs  Harmony: no Distant Object flare names while the mouse is over a window
 modpack/                      generated metapackages for KSP-Mods-CKAN (LocalFixes-Modpack, local placeholders)

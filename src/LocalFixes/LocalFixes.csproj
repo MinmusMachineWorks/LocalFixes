@@ -28,7 +28,7 @@
     </ModReference>
   </ItemGroup>
 
-  <!-- Harmony, for MechJebPolicy's, ScansatDegreeSign's and DistantObjectNamesUnderWindows' patches.
+  <!-- Harmony, for MechJebPolicy's, ToolbarWrap's, ScansatDegreeSign's and DistantObjectNamesUnderWindows' patches.
        MechJeb, SCANsat and Distant Object are reached by reflection, so LocalFixes loads without them. -->
   <ItemGroup>
     <ModReference Include="0Harmony">
