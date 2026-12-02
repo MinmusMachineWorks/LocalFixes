@@ -28,7 +28,8 @@ jobs:
         with:
           dotnet-version: '8.x'
 
-      # ToolbarWrap references ToolbarControl, MechJebPolicy Harmony; the compile action downloads KSP's own libraries itself.
+      # ToolbarWrap references ToolbarControl; MechJebPolicy and the SCANsat / Distant Object fixes
+      # reference Harmony. The compile action downloads KSP's own libraries itself.
       - uses: KSPModdingLibs/KSPBuildTools/.github/actions/setup-ckan@1.1.1
 
       - uses: KSPModdingLibs/KSPBuildTools/.github/actions/install-dependencies@1.1.1

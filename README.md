@@ -71,6 +71,16 @@ Each file's header comment says what it changes and why.
     Planner, Rendezvous and Docking autopilots, Landing, Ascent, Rover and waypoints, Settings, and on
     2.16 the window shortcuts. 2.16's Hoverslam window is hidden: LightLagMechJeb doesn't delay it yet.
   - Needs Harmony; MechJeb is reached by reflection, so LocalFixes loads without it.
+- **ScansatDegreeSign:** SCANsat 21.1's sources store `°` as a Windows-1252 byte, so its DLL has
+  U+FFFD (drawn as a box) wherever a degree sign belongs: the part tooltip's FOV and the maps'
+  latitude and longitude. At startup, before parts are compiled, a Harmony transpiler swaps
+  U+FFFD for `°` in the string literals of just the SCANsat methods that have one. On a SCANsat
+  without the bug (the 22.x builds) nothing matches and nothing is patched. Needs Harmony.
+- **DistantObjectNamesUnderWindows:** in flight, Distant Object shows the name of the flare
+  under the mouse with an IMGUI label, which is drawn over every window, so pointing at a window
+  over a distant body or vessel put its name on top. A Harmony prefix skips DOE's mouseover check
+  while the mouse is over a uGUI object or an IMGUI window (rects recorded from `GUI.DoWindow` and
+  `GUI.DoModalWindow`). The Alt + right-drag "all names" mode still works. Needs Harmony.
 
 ## The modpack (`modpack/`)
 
