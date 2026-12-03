@@ -37,6 +37,7 @@ Each file's header comment says what it changes and why.
 | `MPE_BoulderTextures.cfg` | Adds the missing " [Diffuse]" to MPE's Minmus-style boulder textures. |
 | `PBC_ContractPack_Off.cfg` | Turns off Probes Before Crew's contract pack, which pays twice for the same firsts as Career Evolution. PBC's lower milestone rewards stay. |
 | `Parallax_Performance.cfg` | Parallax performance settings chosen in game. |
+| `ReStrategia_PilotFocusTourism.cfg` | Sets Pilot Focus's contracts to stock surveys and all of Tourism Overhaul's. Tourism Overhaul's own patch leaves only its Hotels group. Does nothing once that patch is fixed. |
 | `ReStrategia_StrategiaPass.cfg` | Registers the `Strategia` Module Manager pass ReStrategia 2.0.0 lacks, so `:NEEDS[Strategia]` patches (Tourism Overhaul's) apply. Delete it once a ReStrategia release adds it. |
 | `Scatterer_Performance.cfg` | Scatterer trims for fps: godray steps, shadow resolution and distance, ocean extras. |
 | `TUFX_BlackrackDefaults.cfg` | The Blackrack_TUFX profile in every scene. |
