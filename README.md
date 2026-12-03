@@ -77,7 +77,7 @@ Each file's header comment says what it changes and why.
     `DisplayModule.ShowInMenu`), in flight and in the editor. The
     modules still load, so the autopilots that use them keep working. Kept: SmartASS, Maneuver
     Planner, Rendezvous and Docking autopilots, Landing, Ascent, Rover and waypoints, Settings, and on
-    2.16 the window shortcuts. 2.16's Hoverslam window is hidden: LightLagMechJeb doesn't delay it yet.
+    2.16 the Hoverslam autopilot (LightLagMechJeb 0.4.0+ delays it) and the window shortcuts.
   - Needs Harmony; MechJeb is reached by reflection, so LocalFixes loads without it.
 - **ScansatDegreeSign:** SCANsat 21.1's sources store `°` as a Windows-1252 byte, so its DLL has
   U+FFFD (drawn as a box) wherever a degree sign belongs: the part tooltip's FOV and the maps'
