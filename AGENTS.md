@@ -43,6 +43,7 @@ src/LocalFixes/               LocalFixes.dll
   DistantObjectNamesUnderWindows.cs  Harmony: no Distant Object flare names while the mouse is over a window
   ShipManifestResize.cs       Harmony: Ship Manifest's windows resize only while the left button drags their handle
   ReturnMilestoneCrew.cs      Harmony: return milestones count as crewed only when the crewed vessel made the trip
+  ReStrategiaBodyLists.cs     Harmony: ReStrategia's body requirements list their bodies once instead of re-walking the system per lookup
 modpack/                      generated metapackages for KSP-Mods-CKAN (LocalFixes-Modpack, local placeholders)
 tools/modpack.py              writes modpack/ from an install's CKAN/registry.json
 ckan/metadata.json            CKAN metadata template for the shared release workflow

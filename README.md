@@ -101,6 +101,13 @@ Each file's header comment says what it changes and why.
   put the flags back unless the vessel's trip log has the flyby, orbit or landing the milestone
   is about. A save already affected needs its `completed` changed to `completedUnmanned` by hand
   (README "Manual steps"). Needs Harmony.
+- **ReStrategiaBodyLists:** ReStrategia's body requirements (reached, landed, returned from, en
+  route, researched) keep their bodies as a LINQ query that re-walks the whole system on every
+  lookup, once per body. With OPM and MPE one check took about 530 ms, and ReStrategia re-checks
+  every strategy at the Space Center, so with Administration at level 2 (where the planetary
+  programs and probes get past their facility requirement) the Space Center froze for half of every
+  0.6 s and opening Administration took 18 s. A Harmony postfix on `OnLoadFromConfig` evaluates the
+  query once into a list. Does nothing without ReStrategia. Needs Harmony.
 
 ## The modpack (`modpack/`)
 
