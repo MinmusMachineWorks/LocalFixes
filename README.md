@@ -88,6 +88,19 @@ Each file's header comment says what it changes and why.
   over a distant body or vessel put its name on top. A Harmony prefix skips DOE's mouseover check
   while the mouse is over a uGUI object or an IMGUI window (rects recorded from `GUI.DoWindow` and
   `GUI.DoModalWindow`). The Alt + right-drag "all names" mode still works. Needs Harmony.
+- **ShipManifestResize:** Ship Manifest's windows start resizing on a press of any mouse button
+  over their corner handle and stop only on a `MouseUp` event; while resizing, all mouse movement
+  resizes, so a camera drag (right button) could reshape the Transfer window. A Harmony prefix on
+  `SMAddon.OnGUI` ends any resize (Ship Manifest's own `GuiUtils.ResetResize`) while the left
+  button isn't held. Does nothing without Ship Manifest. Needs Harmony.
+- **ReturnMilestoneCrew:** stock's "return from orbit / flyby / surface" milestones set their
+  crewed flag for any crewed vessel landing on the home world, before checking that it made the
+  trip, so a crewed suborbital hop followed by a probe back from orbit saves Kerbin's Return From
+  Orbit as crewed. ReStrategia's Kerbin and Mun programs then lock, and Tourism Overhaul's tourist
+  contracts open. A Harmony prefix and postfix on `CelestialBodyReturn.OnVesselSituationChange`
+  put the flags back unless the vessel's trip log has the flyby, orbit or landing the milestone
+  is about. A save already affected needs its `completed` changed to `completedUnmanned` by hand
+  (README "Manual steps"). Needs Harmony.
 
 ## The modpack (`modpack/`)
 
@@ -128,6 +141,10 @@ What CKAN doesn't install or set:
   - TextureReplacer: "Personalise suits" on in its window (off in a new save).
   - Better Time Warp: "hide dropdown button in flight" on its difficulty tab (the dropdown sits
     over the stock telemetry icons).
+- **A save hit by the return-milestone bug** (ReturnMilestoneCrew above fixes new saves only): if
+  a body's `ReturnFromOrbit` (or `ReturnFromFlyBy`, `ReturnFromSurface`) under `ProgressTracking`
+  in `persistent.sfs` says `completed = <time>` but no crew made that trip, change it to
+  `completedUnmanned = <time>`, with the game closed or at the main menu.
 
 ## Building
 

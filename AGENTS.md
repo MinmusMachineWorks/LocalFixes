@@ -41,6 +41,8 @@ src/LocalFixes/               LocalFixes.dll
   ToolbarWrap.cs              Harmony: stock-launcher buttons listed in LOCALFIXES_TOOLBAR_WRAP, moved under ToolbarController
   ScansatDegreeSign.cs        Harmony: puts back the degree signs SCANsat 21.1 compiled as U+FFFD
   DistantObjectNamesUnderWindows.cs  Harmony: no Distant Object flare names while the mouse is over a window
+  ShipManifestResize.cs       Harmony: Ship Manifest's windows resize only while the left button drags their handle
+  ReturnMilestoneCrew.cs      Harmony: return milestones count as crewed only when the crewed vessel made the trip
 modpack/                      generated metapackages for KSP-Mods-CKAN (LocalFixes-Modpack, local placeholders)
 tools/modpack.py              writes modpack/ from an install's CKAN/registry.json
 ckan/metadata.json            CKAN metadata template for the shared release workflow
