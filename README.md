@@ -50,7 +50,7 @@ Each file's header comment says what it changes and why.
   the real-voice count), which loses the master volume, so the menu music ignores a master volume
   of 0. This re-applies `MASTER_VOLUME` at the main menu, unconditionally: `AudioListener.volume`
   still reads back the old value after the reset, so it can't tell whether the fix is needed.
-- **ToolbarWrap:** many mods (the visuals mods, USI, FAR, Ship Manifest, DBS and others; the list
+- **ToolbarWrap:** many mods (the visuals mods, USI, FAR, Ship Manifest and others; the list
   is `ToolbarWrap.cfg`) put their buttons straight on the stock app launcher, so ToolbarController
   can't manage them. Each button listed in `LOCALFIXES_TOOLBAR_WRAP` (assembly, display name, icon
   path; for a mod with several buttons, the `type` that adds it or its on-click `callback`) is
