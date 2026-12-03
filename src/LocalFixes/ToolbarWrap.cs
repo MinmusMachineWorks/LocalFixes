@@ -30,7 +30,9 @@ namespace LocalFixes
     /// click (on and off), hover, and right-click (read at click time, since mods set
     /// <c>onRightClick</c> after adding the button). If the mod changes its button's state itself
     /// (e.g. its window's close box), the stand-in follows; when the mod removes its button, the
-    /// stand-in goes too.
+    /// stand-in goes too. On a scene change every hidden button gets its scenes back and its
+    /// stand-in goes; buttons a mod keeps for the whole game are wrapped again at the next
+    /// launcher-ready.
     ///
     /// What a stand-in can't carry: a mod that places a menu or window at its button's position
     /// (<c>GetAnchor</c>, e.g. Kerbal Engineer's and SCANsat's hover menus) would draw it at the hidden
@@ -61,6 +63,7 @@ namespace LocalFixes
             internal Entry Entry;
             internal ApplicationLauncherButton Original;
             internal ToolbarControl Proxy;
+            internal ApplicationLauncher.AppScenes Scenes;
         }
 
         private static ToolbarWrap _instance;
@@ -132,9 +135,15 @@ namespace LocalFixes
 
         private void OnSceneChange(GameScenes scene)
         {
+            // Give each mod its button back. A mod that keeps one button for the whole game (Final
+            // Frontier, FAR) would otherwise keep a hidden button with no stand-in; the next
+            // launcher-ready finds it again and wraps it in the new scene.
             Pending.Clear();
             foreach (Wrapped w in _wrapped)
+            {
+                if (w.Original != null) w.Original.VisibleInScenes = w.Scenes;
                 if (w.Proxy != null) Destroy(w.Proxy.gameObject);
+            }
             _wrapped.Clear();
         }
 
@@ -184,7 +193,7 @@ namespace LocalFixes
             proxy.AddLeftRightClickCallbacks(null, () => { if (original != null) original.onRightClick?.Invoke(); });
             if (IsOn(original)) proxy.SetTrue(false);
 
-            _wrapped.Add(new Wrapped { Entry = e, Original = original, Proxy = proxy });
+            _wrapped.Add(new Wrapped { Entry = e, Original = original, Proxy = proxy, Scenes = scenes });
             Debug.Log($"[LocalFixes] put {e.Name}'s button under ToolbarController");
         }
 

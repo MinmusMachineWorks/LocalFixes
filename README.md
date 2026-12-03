@@ -57,7 +57,9 @@ Each file's header comment says what it changes and why.
   registered with ToolbarController. Then the mod's own button is hidden (`VisibleInScenes = NEVER`;
   nothing is destroyed) and a ToolbarControl stand-in calls the mod's click, hover and right-click
   callbacks and follows the hidden button's state. A Harmony postfix on `AddModApplication` catches
-  buttons whenever they're added, including ones a mod re-adds on a vessel switch. Not wrapped:
+  buttons whenever they're added, including ones a mod re-adds on a vessel switch; buttons a mod
+  keeps for the whole game (Final Frontier, FAR) get their scenes back on each scene change and
+  are wrapped again in the next scene. Not wrapped:
   buttons whose menus are placed at the button (Kerbal Engineer, SCANsat's flight hover menu), and
   the few listed at the top of `ToolbarWrap.cfg`. A button that swaps its icon shows the config's
   one instead. Needs ToolbarController and Harmony.
