@@ -9,11 +9,12 @@ using UnityEngine;
 namespace LocalFixes
 {
     /// <summary>
-    /// Puts back the degree signs in SCANsat's text (the part tooltip's "FOV: 3.5°", the maps'
-    /// latitude and longitude readouts).
+    /// Puts back the degree signs in SCANsat's FOV readouts (the part tooltip's "FOV: 3.5°" and the
+    /// scanner's).
     ///
-    /// Several of SCANsat's source files store "°" as the single Windows-1252 byte 0xB0. The
-    /// compiler reads them as UTF-8, where that byte is invalid, so every such string literal is
+    /// SCANsat's SCANsat.cs stores "°" as the single Windows-1252 byte 0xB0 (source fix:
+    /// KSPModStewards/SCANsat#472). The
+    /// compiler reads it as UTF-8, where that byte is invalid, so every such string literal is
     /// compiled with U+FFFD (the replacement character), which KSP's fonts draw as a box.
     ///
     /// At startup, before parts are compiled (the editor caches part tooltips then), each method in

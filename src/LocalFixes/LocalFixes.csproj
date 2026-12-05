@@ -28,8 +28,8 @@
     </ModReference>
   </ItemGroup>
 
-  <!-- Harmony, for MechJebPolicy's, ToolbarWrap's, ScansatDegreeSign's, DistantObjectNamesUnderWindows', ShipManifestResize's, ReturnMilestoneCrew's and ReStrategiaBodyLists' patches.
-       MechJeb, SCANsat, Distant Object, Ship Manifest and ReStrategia are reached by reflection, so LocalFixes loads without them. -->
+  <!-- Harmony, for MechJebPolicy's, ToolbarWrap's, ScansatDegreeSign's, DistantObjectNamesUnderWindows' and ReturnMilestoneCrew's patches.
+       MechJeb, SCANsat and Distant Object are reached by reflection, so LocalFixes loads without them. -->
   <ItemGroup>
     <ModReference Include="0Harmony">
       <DLLPath>GameData/000_Harmony/0Harmony.dll</DLLPath>

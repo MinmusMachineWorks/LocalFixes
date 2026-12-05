@@ -10,6 +10,10 @@ My personal fixes and settings for my KSP 1.12 mod set, so the install can be re
 Both come from [MinmusMachineWorks/KSP-Mods-CKAN](https://github.com/MinmusMachineWorks/KSP-Mods-CKAN),
 not the main CKAN index. What CKAN can't do is under [Manual steps](#manual-steps).
 
+Fixes to a mod whose upstream no longer releases go in a Minmus Machine Works fork of that mod instead,
+published to the same repository as `<identifier>-MM` (it provides and conflicts with the original):
+ReStrategia, Tourism Overhaul, Ship Manifest, USI Kolonization Class Suits Redux, and the USI mods.
+
 ## Rebuilding the install
 
 1. Install KSP 1.12.5 with both DLCs, and add it to CKAN as an instance.
@@ -31,19 +35,15 @@ Each file's header comment says what it changes and why.
 
 | File | What it does |
 |---|---|
-| `CTT_PartPlacements.cfg` | Community Tech Tree nodes for parts their mods' CTT patches miss: WOLF on advLogistics, the MKS Tundra processors and KonFabricator, PAL parts on offworldManufacturing, and the USI, MOARStationScience and SSPX experiments on the empty science nodes. |
+| `CTT_PartPlacements.cfg` | Community Tech Tree nodes for Station Science and SSPX parts their mods' CTT patches miss: the Kuarq experiments and the Delphi lab on CTT's empty science nodes, and the rocket-fuels experiment with the station lab. The USI mods' placements are in the MMW USI forks. |
 | `EVE_CloudQuality.cfg` | Volumetric clouds quality: x9 temporal upscaling, no clouds in reflection probes, no map-view fade. |
 | `MechJeb.cfg` | Settings for the plugin's MechJebPolicy (below): MechJeb off on crewed vessels, and the MechJeb windows to hide. |
 | `MPE_BoulderTextures.cfg` | Adds the missing " [Diffuse]" to MPE's Minmus-style boulder textures. |
 | `PBC_ContractPack_Off.cfg` | Turns off Probes Before Crew's contract pack, which pays twice for the same firsts as Career Evolution. PBC's lower milestone rewards stay. |
 | `Parallax_Performance.cfg` | Parallax performance settings chosen in game. |
-| `ReStrategia_PilotFocusTourism.cfg` | Sets Pilot Focus's contracts to stock surveys and all of Tourism Overhaul's. Tourism Overhaul's own patch leaves only its Hotels group. Does nothing once that patch is fixed. |
-| `ReStrategia_StrategiaPass.cfg` | Registers the `Strategia` Module Manager pass ReStrategia 2.0.0 lacks, so `:NEEDS[Strategia]` patches (Tourism Overhaul's) apply. Delete it once a ReStrategia release adds it. |
 | `Scatterer_Performance.cfg` | Scatterer trims for fps: godray steps, shadow resolution and distance, ocean extras. |
 | `TUFX_BlackrackDefaults.cfg` | The Blackrack_TUFX profile in every scene. |
-| `TextureReplacer_ClassSuits.cfg` | The ClassSuits block USI Kolonization Class Suits Redux lacks, so TextureReplacer gives suits out by class. |
 | `ToolbarWrap.cfg` | The stock-launcher buttons ToolbarWrap (below) puts under ToolbarController, and the ones it leaves alone and why. |
-| `USI_Exploration_PBCScience.cfg` | USI Exploration Pack experiments on the Probes Before Crew scale: 1/3 of USI's science values, and one result per body (not per biome) in orbit, low and high. |
 
 ## Plugin (`src/LocalFixes/`, `LocalFixes.dll`)
 
@@ -79,21 +79,16 @@ Each file's header comment says what it changes and why.
     Planner, Rendezvous and Docking autopilots, Landing, Ascent, Rover and waypoints, Settings, and on
     2.16 the Hoverslam autopilot (LightLagMechJeb 0.4.0+ delays it) and the window shortcuts.
   - Needs Harmony; MechJeb is reached by reflection, so LocalFixes loads without it.
-- **ScansatDegreeSign:** SCANsat 21.1's sources store `°` as a Windows-1252 byte, so its DLL has
-  U+FFFD (drawn as a box) wherever a degree sign belongs: the part tooltip's FOV and the maps'
-  latitude and longitude. At startup, before parts are compiled, a Harmony transpiler swaps
+- **ScansatDegreeSign:** SCANsat 21.1's `SCANsat.cs` stores `°` as a Windows-1252 byte, so its DLL
+  has U+FFFD (drawn as a box) in the FOV readouts: the part tooltip's and the scanner's. The source fix
+  is KSPModStewards/SCANsat#472. At startup, before parts are compiled, a Harmony transpiler swaps
   U+FFFD for `°` in the string literals of just the SCANsat methods that have one. On a SCANsat
-  without the bug (the 22.x builds) nothing matches and nothing is patched. Needs Harmony.
+  without the bug nothing matches and nothing is patched. Needs Harmony.
 - **DistantObjectNamesUnderWindows:** in flight, Distant Object shows the name of the flare
   under the mouse with an IMGUI label, which is drawn over every window, so pointing at a window
   over a distant body or vessel put its name on top. A Harmony prefix skips DOE's mouseover check
   while the mouse is over a uGUI object or an IMGUI window (rects recorded from `GUI.DoWindow` and
   `GUI.DoModalWindow`). The Alt + right-drag "all names" mode still works. Needs Harmony.
-- **ShipManifestResize:** Ship Manifest's windows start resizing on a press of any mouse button
-  over their corner handle and stop only on a `MouseUp` event; while resizing, all mouse movement
-  resizes, so a camera drag (right button) could reshape the Transfer window. A Harmony prefix on
-  `SMAddon.OnGUI` ends any resize (Ship Manifest's own `GuiUtils.ResetResize`) while the left
-  button isn't held. Does nothing without Ship Manifest. Needs Harmony.
 - **ReturnMilestoneCrew:** stock's "return from orbit / flyby / surface" milestones set their
   crewed flag for any crewed vessel landing on the home world, before checking that it made the
   trip, so a crewed suborbital hop followed by a probe back from orbit saves Kerbin's Return From
@@ -102,13 +97,6 @@ Each file's header comment says what it changes and why.
   put the flags back unless the vessel's trip log has the flyby, orbit or landing the milestone
   is about. A save already affected needs its `completed` changed to `completedUnmanned` by hand
   (README "Manual steps"). Needs Harmony.
-- **ReStrategiaBodyLists:** ReStrategia's body requirements (reached, landed, returned from, en
-  route, researched) keep their bodies as a LINQ query that re-walks the whole system on every
-  lookup, once per body. With OPM and MPE one check took about 530 ms, and ReStrategia re-checks
-  every strategy at the Space Center, so with Administration at level 2 (where the planetary
-  programs and probes get past their facility requirement) the Space Center froze for half of every
-  0.6 s and opening Administration took 18 s. A Harmony postfix on `OnLoadFromConfig` evaluates the
-  query once into a list. Does nothing without ReStrategia. Needs Harmony.
 
 ## The modpack (`modpack/`)
 
