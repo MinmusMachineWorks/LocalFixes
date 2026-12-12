@@ -39,7 +39,6 @@ src/LocalFixes/               LocalFixes.dll
   RestoreMasterVolume.cs      main menu: re-applies the master volume EVE's audio reset loses
   MechJebPolicy.cs            MechJeb off on crewed vessels, and hides the MechJeb windows in LOCALFIXES_MECHJEB
   ToolbarWrap.cs              Harmony: stock-launcher buttons listed in LOCALFIXES_TOOLBAR_WRAP, moved under ToolbarController
-  ScansatDegreeSign.cs        Harmony: puts back the degree signs SCANsat 21.1 compiled as U+FFFD
   DistantObjectNamesUnderWindows.cs  Harmony: no Distant Object flare names while the mouse is over a window
   ReturnMilestoneCrew.cs      Harmony: return milestones count as crewed only when the crewed vessel made the trip
 modpack/                      generated metapackages for KSP-Mods-CKAN (LocalFixes-Modpack, local placeholders)
